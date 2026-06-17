@@ -119,6 +119,21 @@
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .honey{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
+  /* passos do formulário (uma pergunta por vez) */
+  .progress{margin-bottom:22px}
+  .progress-bar{height:7px;border-radius:999px;background:var(--sand);overflow:hidden}
+  .progress-bar span{display:block;height:100%;width:20%;background:linear-gradient(90deg,var(--teal-2),var(--wa));border-radius:999px;transition:width .35s ease}
+  .progress-text{font-size:.82rem;color:var(--ink-soft);margin-top:9px;font-weight:600}
+  .fstep[hidden]{display:none}
+  .fstep .field{margin-bottom:4px}
+  .fstep .field label{font-size:1.18rem;line-height:1.3;margin-bottom:12px}
+  .fstep .help{display:block;font-size:.86rem;color:var(--ink-soft);margin-top:8px}
+  .nav-row{display:flex;gap:12px;align-items:stretch;margin-top:20px}
+  .nav-row .btn-wa{margin-top:0;flex:1}
+  .btn-back{flex:none;background:transparent;border:1.5px solid var(--line);color:var(--ink-soft);font:inherit;font-weight:600;font-size:1rem;padding:0 20px;min-height:58px;border-radius:13px;cursor:pointer;transition:border-color .15s,color .15s}
+  .btn-back:hover{border-color:var(--teal-2);color:var(--teal-2)}
+  .btn-back[hidden]{display:none}
+
   /* ---------------- Botão WhatsApp --------------------------- */
   .btn-wa{
     width:100%;border:none;cursor:pointer;background:var(--wa);color:#06381c;
@@ -271,22 +286,34 @@
             <h2>Agende sua avaliação</h2>
             <p class="sub">Leva menos de 1 minuto. Sem compromisso.</p>
 
+            <!-- progresso -->
+            <div class="progress">
+              <div class="progress-bar"><span id="progressFill"></span></div>
+              <div class="progress-text">Pergunta <span id="stepNow">1</span> de <span id="stepTotal">5</span></div>
+            </div>
+
             <div id="leadForm" novalidate>
-              <div class="field" data-field>
-                <label for="nome">Nome completo <span class="req">*</span></label>
-                <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Como podemos te chamar?" />
-                <span class="err">Por favor, preencha seu nome.</span>
+              <!-- 1 -->
+              <div class="fstep" data-step>
+                <div class="field">
+                  <label for="nome">Como podemos te chamar? <span class="req">*</span></label>
+                  <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Seu nome completo" />
+                  <span class="err">Por favor, preencha seu nome.</span>
+                </div>
               </div>
-
-              <div class="field" data-field>
-                <label for="telefone">WhatsApp (com DDD) <span class="req">*</span></label>
-                <input type="tel" id="telefone" name="telefone" inputmode="numeric" autocomplete="tel" placeholder="(18) 99999-9999" maxlength="16" />
-                <span class="err">Informe um WhatsApp válido com DDD.</span>
+              <!-- 2 -->
+              <div class="fstep" data-step hidden>
+                <div class="field">
+                  <label for="telefone">Qual o seu melhor WhatsApp? <span class="req">*</span></label>
+                  <input type="tel" id="telefone" name="telefone" inputmode="numeric" autocomplete="tel" placeholder="(18) 99999-9999" maxlength="16" />
+                  <span class="help">É por aqui que a clínica vai falar com você.</span>
+                  <span class="err">Informe um WhatsApp válido com DDD.</span>
+                </div>
               </div>
-
-              <div class="row2">
-                <div class="field" data-field>
-                  <label for="idade">Sua idade <span class="req">*</span></label>
+              <!-- 3 -->
+              <div class="fstep" data-step hidden>
+                <div class="field">
+                  <label for="idade">Qual a sua faixa de idade? <span class="req">*</span></label>
                   <select id="idade" name="idade">
                     <option value="" disabled selected>Selecione</option>
                     <option>Menos de 40 anos</option>
@@ -297,25 +324,29 @@
                   </select>
                   <span class="err">Selecione sua faixa de idade.</span>
                 </div>
-
-                <div class="field" data-field>
-                  <label for="cidade">Cidade <span class="req">*</span></label>
-                  <input type="text" id="cidade" name="cidade" autocomplete="address-level2" placeholder="Onde você mora" />
+              </div>
+              <!-- 4 -->
+              <div class="fstep" data-step hidden>
+                <div class="field">
+                  <label for="cidade">Em qual cidade você mora? <span class="req">*</span></label>
+                  <input type="text" id="cidade" name="cidade" autocomplete="address-level2" placeholder="Sua cidade" />
                   <span class="err">Informe sua cidade.</span>
                 </div>
               </div>
-
-              <div class="field" data-field>
-                <label for="procedimento">O que você precisa? <span class="req">*</span></label>
-                <select id="procedimento" name="procedimento">
-                  <option value="" disabled selected>Selecione uma opção</option>
-                  <option>Implante de 1 dente</option>
-                  <option>Implantes de vários dentes</option>
-                  <option>Prótese fixa sobre implante (protocolo)</option>
-                  <option>Troca de dentadura por prótese fixa</option>
-                  <option>Ainda tenho dúvidas / quero avaliação</option>
-                </select>
-                <span class="err">Selecione uma opção.</span>
+              <!-- 5 -->
+              <div class="fstep" data-step hidden>
+                <div class="field">
+                  <label for="procedimento">O que você precisa? <span class="req">*</span></label>
+                  <select id="procedimento" name="procedimento">
+                    <option value="" disabled selected>Selecione uma opção</option>
+                    <option>Implante de 1 dente</option>
+                    <option>Implantes de vários dentes</option>
+                    <option>Prótese fixa sobre implante (protocolo)</option>
+                    <option>Troca de dentadura por prótese fixa</option>
+                    <option>Ainda tenho dúvidas / quero avaliação</option>
+                  </select>
+                  <span class="err">Selecione uma opção.</span>
+                </div>
               </div>
 
               <!-- honeypot anti-spam (fica invisível; humanos não preenchem) -->
@@ -323,13 +354,17 @@
                 <label>Não preencha este campo<input type="text" id="website" name="website" tabindex="-1" autocomplete="off" /></label>
               </div>
 
-              <button type="button" class="btn-wa" id="enviar">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.115zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                <span id="btnLabel">Falar agora no WhatsApp</span>
-              </button>
+              <!-- navegação -->
+              <div class="nav-row">
+                <button type="button" class="btn-back" id="btnBack" hidden>Voltar</button>
+                <button type="button" class="btn-wa" id="btnNext">
+                  <svg id="waIcon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.115zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                  <span id="btnLabel">Continuar</span>
+                </button>
+              </div>
 
               <p class="below-btn">
-                Ao enviar, você fala direto com a nossa equipe pelo WhatsApp.<br>
+                Ao final, você fala direto com a nossa equipe pelo WhatsApp.<br>
                 Seus dados são tratados com segurança · <a href="#" id="privacy">Política de privacidade</a>
               </p>
             </div>
@@ -472,10 +507,9 @@ const CONFIG = {
   // WhatsApp da clínica (país + DDD + número, só dígitos)
   whatsappNumero: '5518996371333',
 
-  // E-MAIL: chave do Web3Forms (grátis em https://web3forms.com).
-  // Cadastre o e-mail da clínica lá e cole a "Access Key" aqui.
-  // Enquanto estiver assim, o envio por e-mail fica DESLIGADO (o WhatsApp funciona normal).
-  web3formsKey: 'SUA_ACCESS_KEY_AQUI',
+  // E-MAIL: chave do Web3Forms (os leads chegam no e-mail cadastrado lá).
+  // Para trocar a clínica que recebe, gere outra chave em https://web3forms.com
+  web3formsKey: '4b4f7d6b-5c65-4e01-9c5e-af39f8412edb',
   emailAssunto: 'Novo lead do site — Oral Sin Araçatuba',
 
   // Mensagem que abre no WhatsApp já preenchida
@@ -511,34 +545,66 @@ tel.addEventListener('input', () => {
   tel.value = v;
 });
 
-// Validação
-function valida() {
-  let ok = true;
-  document.querySelectorAll('[data-field]').forEach(f => {
-    const input = f.querySelector('input, select');
-    let valido = input.value.trim() !== '';
-    if (input.id === 'telefone') valido = input.value.replace(/\D/g, '').length >= 10;
-    f.classList.toggle('invalid', !valido);
-    if (!valido) ok = false;
-  });
+// ----- Formulário em etapas (uma pergunta por vez) -----
+const steps = Array.from(document.querySelectorAll('[data-step]'));
+const total = steps.length;
+let idx = 0;
+
+const btnNext  = document.getElementById('btnNext');
+const btnBack  = document.getElementById('btnBack');
+const btnLabel = document.getElementById('btnLabel');
+const waIcon   = document.getElementById('waIcon');
+const progressFill = document.getElementById('progressFill');
+const stepNow  = document.getElementById('stepNow');
+document.getElementById('stepTotal').textContent = total;
+
+function validaPasso(i){
+  const campo = steps[i].querySelector('input, select');
+  let ok = campo.value.trim() !== '';
+  if (campo.id === 'telefone') ok = campo.value.replace(/\D/g, '').length >= 10;
+  steps[i].querySelector('.field').classList.toggle('invalid', !ok);
   return ok;
 }
-document.querySelectorAll('[data-field] input, [data-field] select').forEach(el => {
-  const clear = () => el.closest('[data-field]').classList.remove('invalid');
-  el.addEventListener('input', clear);
-  el.addEventListener('change', clear);
+
+function mostraPasso(i, foca){
+  steps.forEach((s, k) => { s.hidden = (k !== i); });
+  idx = i;
+  stepNow.textContent = i + 1;
+  progressFill.style.width = ((i + 1) / total * 100) + '%';
+  btnBack.hidden = (i === 0);
+  const ultimo = (i === total - 1);
+  btnLabel.textContent = ultimo ? 'Falar no WhatsApp' : 'Continuar';
+  waIcon.style.display = ultimo ? '' : 'none';
+  if (foca){
+    const campo = steps[i].querySelector('input, select');
+    setTimeout(() => campo && campo.focus({preventScroll:true}), 60);
+  }
+}
+
+btnNext.addEventListener('click', () => {
+  if (!validaPasso(idx)) return;
+  if (idx < total - 1) mostraPasso(idx + 1, true);
+  else enviar();
+});
+btnBack.addEventListener('click', () => { if (idx > 0) mostraPasso(idx - 1, true); });
+
+// Enter avança nos campos de texto; limpar erro ao editar
+steps.forEach(s => {
+  const campo = s.querySelector('input, select');
+  const limpa = () => s.querySelector('.field').classList.remove('invalid');
+  campo.addEventListener('input', limpa);
+  campo.addEventListener('change', limpa);
+  if (campo.tagName === 'INPUT'){
+    campo.addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); btnNext.click(); } });
+  }
 });
 
-// Envio
-const btn = document.getElementById('enviar');
+// Envio (acionado no último passo)
 function enviar() {
-  // honeypot: se preenchido, é robô — ignora silenciosamente
-  if (document.getElementById('website').value) return;
+  if (document.getElementById('website').value) return; // honeypot
 
-  if (!valida()) {
-    document.querySelector('.invalid')?.scrollIntoView({behavior:'smooth', block:'center'});
-    return;
-  }
+  // valida tudo por garantia; se algo faltar, volta para aquele passo
+  for (let i = 0; i < total; i++){ if (!validaPasso(i)){ mostraPasso(i, true); return; } }
 
   const dados = {
     nome:         document.getElementById('nome').value.trim(),
@@ -555,8 +621,8 @@ function enviar() {
   const waUrl = `https://wa.me/${CONFIG.whatsappNumero}?text=${encodeURIComponent(msg)}`;
 
   // feedback visual no botão
-  btn.disabled = true;
-  document.getElementById('btnLabel').textContent = 'Enviando...';
+  btnNext.disabled = true;
+  btnLabel.textContent = 'Enviando...';
 
   // 1) E-MAIL para a clínica (Web3Forms) — não bloqueia o WhatsApp
   const keyOk = CONFIG.web3formsKey && !CONFIG.web3formsKey.startsWith('SUA_');
@@ -598,7 +664,8 @@ function enviar() {
     if (!win) window.location.href = waUrl;
   }, 250);
 }
-btn.addEventListener('click', enviar);
+
+mostraPasso(0, false);
 
 // CTA final -> rola para o formulário
 document.getElementById('scrollTop').addEventListener('click', () => {
