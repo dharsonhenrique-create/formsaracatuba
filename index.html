@@ -545,7 +545,10 @@ function enviar(){
       keepalive:true
     }).catch(()=>{});
   }
-  if (typeof fbq === 'function') fbq('track','Lead',{content_name:dados.procedimento, ...campanha});
+  // Pixel: envia só o sinal de conversão, SEM dados de saúde (procedimento) nem
+  // dados pessoais — exigência da política do Meta para categorias sensíveis e da LGPD.
+  // (As informações completas continuam indo para WhatsApp e e-mail, não para o Meta.)
+  if (typeof fbq === 'function') fbq('track','Lead');
 
   document.getElementById('qWaLink').href = waUrl;
   qs.forEach(q => q.hidden = true);
