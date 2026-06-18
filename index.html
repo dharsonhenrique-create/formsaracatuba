@@ -557,21 +557,43 @@ function enviar(){
   setTimeout(() => { const w = window.open(waUrl, '_blank'); if (!w) window.location.href = waUrl; }, 250);
 }
 
+// Eventos de engajamento para o Pixel (somente sinais, SEM dados sensíveis)
+function pixelEvento(nome, params){ if (typeof fbq === 'function') fbq('trackCustom', nome, params || {}); }
+
 function abrirQuiz(){ quiz.hidden = false; document.body.style.overflow = 'hidden'; }
-function fecharQuiz(){ quiz.hidden = true; document.body.style.overflow = 'auto'; window.scrollTo(0,0); }
+let verClinicaEnviado = false;
+function fecharQuiz(){
+  quiz.hidden = true; document.body.style.overflow = 'auto'; window.scrollTo(0,0);
+  if (!verClinicaEnviado){ verClinicaEnviado = true; pixelEvento('VerClinica'); } // abriu a página "conhecer a clínica"
+}
 document.getElementById('quizClose').addEventListener('click', fecharQuiz);
 document.getElementById('qSeeClinic').addEventListener('click', fecharQuiz);
 document.querySelectorAll('[data-open-quiz]').forEach(b => b.addEventListener('click', abrirQuiz));
 showQ(0);
 
-document.querySelectorAll('.video-card').forEach(card => {
+// Rolagem de 50% da página (só é possível depois de fechar o quiz)
+let scroll50Enviado = false;
+window.addEventListener('scroll', () => {
+  if (scroll50Enviado) return;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  if (max > 0 && (window.scrollY / max) >= 0.5){ scroll50Enviado = true; pixelEvento('Scroll50'); }
+}, { passive: true });
+
+document.querySelectorAll('.video-card').forEach((card, idx) => {
   card.addEventListener('click', () => {
     if (card.dataset.loaded) return;
     card.dataset.loaded = '1';
     const v = document.createElement('video');
     v.src = card.dataset.src; v.controls = true; v.autoplay = true; v.playsInline = true;
     v.setAttribute('playsinline',''); v.preload = 'auto';
-    card.innerHTML = ''; card.appendChild(v); v.play().catch(()=>{});
+    card.innerHTML = ''; card.appendChild(v);
+    // dispara "AssistiuVideo" uma vez, quando o vídeo realmente começa a tocar
+    v.addEventListener('play', () => {
+      if (card.dataset.tracked) return;
+      card.dataset.tracked = '1';
+      pixelEvento('AssistiuVideo', { video: idx + 1 });
+    }, { once: true });
+    v.play().catch(()=>{});
   });
 });
 </script>
