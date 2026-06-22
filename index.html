@@ -50,8 +50,8 @@
   .q-title{font-family:"Fraunces",serif;font-weight:600;font-size:clamp(1.55rem,5.4vw,2.35rem);line-height:1.16;letter-spacing:-.01em;margin-bottom:26px;text-shadow:0 2px 14px rgba(0,0,0,.45)}
   .q-media{width:100%;height:auto;max-height:38vh;object-fit:contain;border-radius:14px;margin-bottom:24px;border:1.5px solid rgba(255,255,255,.20);background:#0a0f0c;box-shadow:0 12px 32px -14px rgba(0,0,0,.7)}
   .q-ba{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:22px}
-  .q-ba figure{position:relative;border-radius:12px;overflow:hidden;background:#0a0f0c;border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 28px -16px rgba(0,0,0,.7)}
-  .q-ba img{width:100%;height:auto;display:block}
+  .q-ba figure{position:relative;border-radius:12px;overflow:hidden;background:#0a0f0c;border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 28px -16px rgba(0,0,0,.7);aspect-ratio:3/4}
+  .q-ba img{width:100%;height:100%;object-fit:cover;display:block}
   .q-ba figcaption{position:absolute;left:8px;top:8px;background:rgba(8,30,18,.86);color:#fff;font-size:.66rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
   .q-ba figcaption.dep{background:var(--wa);color:#06381c}
   .q-options{display:flex;flex-direction:column;gap:12px}
@@ -120,8 +120,8 @@
   .ba-grid{display:flex;flex-direction:column;gap:22px;max-width:720px;margin:0 auto}
   .ba-case{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--shadow-sm)}
   .ba-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .ba-img{position:relative;border-radius:12px;overflow:hidden;background:#e7eae6}
-  .ba-img img{width:100%;height:auto;display:block}
+  .ba-img{position:relative;border-radius:12px;overflow:hidden;background:#e7eae6;aspect-ratio:3/4}
+  .ba-img img{width:100%;height:100%;object-fit:cover;display:block}
   .ba-img figcaption{position:absolute;left:10px;top:10px;background:rgba(20,39,27,.82);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
   .ba-img figcaption.dep{background:var(--wa);color:#06381c}
   .ba-disc{text-align:center;font-size:.82rem;color:var(--ink-soft);max-width:60ch;margin:22px auto 0;font-style:italic}
@@ -315,24 +315,42 @@
         <p>Casos reais tratados na Oral Sin Araçatuba.</p>
       </div>
       <div class="ba-grid">
-        <div class="ba-case">
-          <div class="ba-pair">
-            <figure class="ba-img"><img loading="lazy" src="caso1_antes.jpg" alt="Sorriso da paciente antes do tratamento" /><figcaption>Antes</figcaption></figure>
-            <figure class="ba-img"><img loading="lazy" src="caso1_depois.jpg" alt="Sorriso da paciente depois do tratamento" /><figcaption class="dep">Depois</figcaption></figure>
-          </div>
-        </div>
-        <div class="ba-case">
-          <div class="ba-pair">
-            <figure class="ba-img"><img loading="lazy" src="caso2_antes.jpg" alt="Sorriso do paciente antes do tratamento" /><figcaption>Antes</figcaption></figure>
-            <figure class="ba-img"><img loading="lazy" src="caso2_depois.jpg" alt="Sorriso do paciente depois do tratamento" /><figcaption class="dep">Depois</figcaption></figure>
-          </div>
-        </div>
-        <div class="ba-case">
-          <div class="ba-pair">
-            <figure class="ba-img"><img loading="lazy" src="caso3_antes.jpg" alt="Detalhe do sorriso antes do tratamento" /><figcaption>Antes</figcaption></figure>
-            <figure class="ba-img"><img loading="lazy" src="caso3_depois.jpg" alt="Detalhe do sorriso depois do tratamento" /><figcaption class="dep">Depois</figcaption></figure>
-          </div>
-        </div>
+        <div class="ba-case"><div class="ba-pair">
+          <figure class="ba-img"><img loading="lazy" src="caso1_antes.jpg" alt="Sorriso antes do tratamento" /><figcaption>Antes</figcaption></figure>
+          <figure class="ba-img"><img loading="lazy" src="caso1_depois.jpg" alt="Sorriso depois do tratamento" /><figcaption class="dep">Depois</figcaption></figure>
+        </div></div>
+        <div class="ba-case"><div class="ba-pair">
+          <figure class="ba-img"><img loading="lazy" src="caso2_antes.jpg" alt="Sorriso antes do tratamento" /><figcaption>Antes</figcaption></figure>
+          <figure class="ba-img"><img loading="lazy" src="caso2_depois.jpg" alt="Sorriso depois do tratamento" /><figcaption class="dep">Depois</figcaption></figure>
+        </div></div>
+        <div class="ba-case"><div class="ba-pair">
+          <figure class="ba-img"><img loading="lazy" src="caso4_antes.jpg" alt="Sorriso antes do tratamento" /><figcaption>Antes</figcaption></figure>
+          <figure class="ba-img"><img loading="lazy" src="caso4_depois.jpg" alt="Sorriso depois do tratamento" /><figcaption class="dep">Depois</figcaption></figure>
+        </div></div>
+        <div class="ba-case"><div class="ba-pair">
+          <figure class="ba-img"><img loading="lazy" src="caso5_antes.jpg" alt="Sorriso antes do tratamento" /><figcaption>Antes</figcaption></figure>
+          <figure class="ba-img"><img loading="lazy" src="caso5_depois.jpg" alt="Sorriso depois do tratamento" /><figcaption class="dep">Depois</figcaption></figure>
+        </div></div>
+        <div class="ba-case"><div class="ba-pair">
+          <figure class="ba-img"><img loading="lazy" src="caso6_antes.jpg" alt="Sorriso antes do tratamento" /><figcaption>Antes</figcaption></figure>
+          <figure class="ba-img"><img loading="lazy" src="caso6_depois.jpg" alt="Sorriso depois do tratamento" /><figcaption class="dep">Depois</figcaption></figure>
+        </div></div>
+        <div class="ba-case"><div class="ba-pair">
+          <figure class="ba-img"><img loading="lazy" src="caso7_antes.jpg" alt="Sorriso antes do tratamento" /><figcaption>Antes</figcaption></figure>
+          <figure class="ba-img"><img loading="lazy" src="caso7_depois.jpg" alt="Sorriso depois do tratamento" /><figcaption class="dep">Depois</figcaption></figure>
+        </div></div>
+        <div class="ba-case"><div class="ba-pair">
+          <figure class="ba-img"><img loading="lazy" src="caso8_antes.jpg" alt="Sorriso antes do tratamento" /><figcaption>Antes</figcaption></figure>
+          <figure class="ba-img"><img loading="lazy" src="caso8_depois.jpg" alt="Sorriso depois do tratamento" /><figcaption class="dep">Depois</figcaption></figure>
+        </div></div>
+        <div class="ba-case"><div class="ba-pair">
+          <figure class="ba-img"><img loading="lazy" src="caso9_antes.jpg" alt="Sorriso antes do tratamento" /><figcaption>Antes</figcaption></figure>
+          <figure class="ba-img"><img loading="lazy" src="caso9_depois.jpg" alt="Sorriso depois do tratamento" /><figcaption class="dep">Depois</figcaption></figure>
+        </div></div>
+        <div class="ba-case"><div class="ba-pair">
+          <figure class="ba-img"><img loading="lazy" src="caso3_antes.jpg" alt="Detalhe do sorriso antes do tratamento" /><figcaption>Antes</figcaption></figure>
+          <figure class="ba-img"><img loading="lazy" src="caso3_depois.jpg" alt="Detalhe do sorriso depois do tratamento" /><figcaption class="dep">Depois</figcaption></figure>
+        </div></div>
       </div>
       <p class="ba-disc">Casos reais realizados na Oral Sin Araçatuba. Os resultados variam de pessoa para pessoa, conforme a avaliação individual de cada caso.</p>
     </div>
@@ -482,20 +500,20 @@ const quizBg = document.getElementById('quizBg');
 // Antes/depois VISÍVEL no topo de cada pergunta (a de raio-x fica de fora: mostra o raio-x)
 const beforeAfterPorPergunta = {
   procedimento:['caso1_antes.jpg','caso1_depois.jpg'],
-  desejo_fixos:['caso2_antes.jpg','caso2_depois.jpg'],
-  importancia_sorriso:['caso3_antes.jpg','caso3_depois.jpg'],
-  idade:['caso1_antes.jpg','caso1_depois.jpg'],
-  cidade:['caso2_antes.jpg','caso2_depois.jpg'],
-  nome:['caso3_antes.jpg','caso3_depois.jpg'],
-  telefone:['caso1_antes.jpg','caso1_depois.jpg']
+  desejo_fixos:['caso4_antes.jpg','caso4_depois.jpg'],
+  importancia_sorriso:['caso5_antes.jpg','caso5_depois.jpg'],
+  idade:['caso6_antes.jpg','caso6_depois.jpg'],
+  cidade:['caso7_antes.jpg','caso7_depois.jpg'],
+  nome:['caso8_antes.jpg','caso8_depois.jpg'],
+  telefone:['caso9_antes.jpg','caso9_depois.jpg']
 };
 qs.forEach(q => {
   const par = beforeAfterPorPergunta[q.dataset.key];
   if (!par) return;
   const bx = document.createElement('div');
   bx.className = 'q-ba';
-  bx.innerHTML = "<figure><img src='"+par[0]+"' alt='Sorriso antes do tratamento'><figcaption>Antes</figcaption></figure>"
-               + "<figure><img src='"+par[1]+"' alt='Sorriso depois do tratamento'><figcaption class='dep'>Depois</figcaption></figure>";
+  bx.innerHTML = "<figure><img loading='lazy' src='"+par[0]+"' alt='Sorriso antes do tratamento'><figcaption>Antes</figcaption></figure>"
+               + "<figure><img loading='lazy' src='"+par[1]+"' alt='Sorriso depois do tratamento'><figcaption class='dep'>Depois</figcaption></figure>";
   q.insertBefore(bx, q.firstChild);
 });
 const qNext = document.getElementById('qNext'), qBack = document.getElementById('qBack');
@@ -507,6 +525,8 @@ function showQ(i){
   qs.forEach((q, k) => { q.hidden = (k !== i); });
   qi = i;
   quizBg.style.backgroundImage = 'none';
+  const prox = qs[i+1] && beforeAfterPorPergunta[qs[i+1].dataset.key];
+  if (prox) prox.forEach(s => { const im = new Image(); im.src = s; });
   document.querySelectorAll('.qNow').forEach(e => e.textContent = i + 1);
   qFill.style.width = ((i + 1) / qTotal * 100) + '%';
   qBack.hidden = (i === 0);
