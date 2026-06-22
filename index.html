@@ -114,6 +114,17 @@
   .section-head .eyebrow{margin-bottom:14px}
   .section-head h2{font-family:"Fraunces",serif;font-weight:600;font-size:clamp(1.6rem,3.6vw,2.2rem);letter-spacing:-.02em;line-height:1.12}
   .section-head p{margin-top:10px;color:var(--ink-soft);font-size:1rem}
+  .clinic-card{display:block;max-width:720px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm);text-decoration:none;color:inherit;transition:transform .18s ease,box-shadow .18s ease}
+  .clinic-card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -20px rgba(11,79,38,.45)}
+  .clinic-img{display:block;background:#dfe6df;line-height:0}
+  .clinic-img img{width:100%;height:auto;display:block}
+  .clinic-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px}
+  .clinic-meta{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .clinic-meta b{font-weight:700;font-size:1.02rem;color:var(--ink)}
+  .clinic-meta em{font-style:normal;font-size:.86rem;color:var(--ink-soft)}
+  .clinic-btn{flex:none;display:inline-flex;align-items:center;gap:7px;background:var(--teal-2);color:#fff;font-weight:700;font-size:.92rem;padding:11px 16px;border-radius:999px}
+  .clinic-card:hover .clinic-btn{background:var(--teal)}
+  @media(max-width:480px){.clinic-bar{flex-direction:column;align-items:stretch;text-align:center}.clinic-btn{justify-content:center}}
 
   /* Antes e depois */
   .ba-sec{background:var(--sand)}
@@ -237,8 +248,9 @@
       </div>
 
       <div class="q" data-q data-type="text" data-key="cidade" hidden>
-        <p class="q-step">Pergunta <b class="qNow">5</b> de <b class="qTotal">7</b></p>
+        <p class="q-step">Pergunta <b class="qNow">6</b> de <b class="qTotal">8</b></p>
         <h2 class="q-title">Em qual cidade você mora?</h2>
+        <img class="q-media" src="fachada.jpg" alt="Fachada da Oral Sin Araçatuba" loading="lazy" />
         <input class="q-input" id="cidade" type="text" autocomplete="address-level2" placeholder="Sua cidade" />
         <span class="q-err">Por favor, informe sua cidade.</span>
       </div>
@@ -385,6 +397,30 @@
     </div>
   </section>
 
+  <!-- NOSSA CLÍNICA -->
+  <section class="clinic-sec">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Nossa clínica</span>
+        <h2>Venha nos conhecer em Araçatuba</h2>
+        <p>Estrutura completa e equipe especializada. Veja a localização e as avaliações no Google.</p>
+      </div>
+      <a class="clinic-card" href="https://share.google/sRK0Q6Kt2k31SyD99" target="_blank" rel="noopener noreferrer">
+        <span class="clinic-img"><img src="fachada.jpg" alt="Fachada da Oral Sin Araçatuba" loading="lazy" /></span>
+        <span class="clinic-bar">
+          <span class="clinic-meta">
+            <b>Oral Sin Araçatuba</b>
+            <em>Toque para ver no Google: localização e avaliações</em>
+          </span>
+          <span class="clinic-btn">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+            Ver no Google
+          </span>
+        </span>
+      </a>
+    </div>
+  </section>
+
   <!-- BENEFÍCIOS -->
   <section>
     <div class="wrap">
@@ -503,7 +539,6 @@ const beforeAfterPorPergunta = {
   desejo_fixos:['caso4_antes.jpg','caso4_depois.jpg'],
   importancia_sorriso:['caso5_antes.jpg','caso5_depois.jpg'],
   idade:['caso6_antes.jpg','caso6_depois.jpg'],
-  cidade:['caso7_antes.jpg','caso7_depois.jpg'],
   nome:['caso8_antes.jpg','caso8_depois.jpg'],
   telefone:['caso9_antes.jpg','caso9_depois.jpg']
 };
